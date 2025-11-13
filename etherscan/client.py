@@ -40,8 +40,9 @@ class Client(object):
     dao_address = '0xbb9bc244d798123fde783fcc1c72d3bb8c189413'
 
     # Constants
-    PREFIX = 'https://api.etherscan.io/api?'
-    MODULE = 'module='
+    PREFIX = 'https://api.etherscan.io/v2/api?'
+    CHAINID = 'chainid='
+    MODULE = '&module='
     ACTION = '&action='
     CONTRACT_ADDRESS = '&contractaddress='
     ADDRESS = '&address='
@@ -72,9 +73,11 @@ class Client(object):
 
     url_dict = {}
 
-    def __init__(self, address, api_key=''):
+    def __init__(self, address, chain_id=1, api_key=''):
         self.http = requests.session()
+        self.chain_id = str(chain_id)
         self.url_dict = collections.OrderedDict([
+            (self.CHAINID, self.chain_id),
             (self.MODULE, ''),
             (self.ADDRESS, ''),
             (self.OFFSET, ''),
